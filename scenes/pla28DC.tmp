@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://dtbm0rpyi0vv4"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_utp85"]
+[ext_resource type="Texture2D" uid="uid://bn6tn4u22qemj" path="res://sprites/player.png" id="2_nlfef"]
+[ext_resource type="PackedScene" uid="uid://b68l84ql3awxw" path="res://scenes/health.tscn" id="3_8yj7v"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b068a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nlfef")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3wmhy"]
+radius = 8.0
+height = 34.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8iemy"]
+size = Vector2(18, 30)
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_utp85")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_b068a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_3wmhy")
+
+[node name="Dashcooldown" type="Timer" parent="."]
+process_callback = 0
+
+[node name="Health" parent="." instance=ExtResource("3_8yj7v")]
+
+[node name="Attack" type="Node2D" parent="."]
+
+[node name="Swordslash" type="Area2D" parent="Attack"]
+
+[node name="swordslashhitbox" type="CollisionShape2D" parent="Attack/Swordslash"]
+position = Vector2(19, -2)
+shape = SubResource("RectangleShape2D_8iemy")
+
+[connection signal="timeout" from="Dashcooldown" to="." method="_on_dashcooldown_timeout"]
+[connection signal="area_entered" from="Attack/Swordslash" to="." method="_on_swordslash_area_entered"]

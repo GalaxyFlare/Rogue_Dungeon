@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfuhutgor46xu"]
+
+[ext_resource type="Script" uid="uid://dp8v4kpfsposc" path="res://scripts/upgrades/upgrade_pickup.gd" id="1_vg63s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44n2f"]
+size = Vector2(2, 2)
+
+[node name="Upgrade Pickup" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_vg63s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_44n2f")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

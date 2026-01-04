@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3tja8yycuafa"]
+
+[ext_resource type="Script" uid="uid://b0gcngwk2tbht" path="res://scripts/lootbox.gd" id="1_2thva"]
+[ext_resource type="Texture2D" uid="uid://xega0g2fcbn0" path="res://sprites/silverchest.png" id="2_124qj"]
+[ext_resource type="PackedScene" uid="uid://bfuhutgor46xu" path="res://scenes/pickups/upgrade_pickup.tscn" id="2_ay4ap"]
+[ext_resource type="PackedScene" uid="uid://dr8paeq37r870" path="res://scenes/heal_pot.tscn" id="3_ps4o6"]
+[ext_resource type="PackedScene" uid="uid://13p7pdfisxqd" path="res://scenes/hitbox.tscn" id="5_n1752"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdkfa"]
+size = Vector2(30, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dn3y1"]
+size = Vector2(30, 26)
+
+[node name="Lootbox" type="Node2D" groups=["damagable"]]
+script = ExtResource("1_2thva")
+pickup = ExtResource("2_ay4ap")
+health_orb_scene = ExtResource("3_ps4o6")
+
+[node name="Chest" type="Sprite2D" parent="."]
+texture = ExtResource("2_124qj")
+
+[node name="ColorRect" type="ColorRect" parent="Chest"]
+visible = false
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 11.0
+color = Color(1, 1, 1, 0.588235)
+
+[node name="hittimer" type="Timer" parent="Chest/ColorRect"]
+wait_time = 0.2
+one_shot = true
+
+[node name="hitboxx" type="AnimatableBody2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitboxx"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_fdkfa")
+
+[node name="fadetimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="hitbox" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("5_n1752")]
+parent = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_dn3y1")
+
+[connection signal="timeout" from="Chest/ColorRect/hittimer" to="." method="_on_hittimer_timeout"]
+[connection signal="timeout" from="fadetimer" to="." method="_on_fadetimer_timeout"]

@@ -1,0 +1,251 @@
+[gd_scene load_steps=21 format=3 uid="uid://y2igt8k7siia"]
+
+[ext_resource type="Script" uid="uid://dywaobgrq6gt1" path="res://scripts/enem/golem.gd" id="1_x1okc"]
+[ext_resource type="Texture2D" uid="uid://bu5067wpypk1a" path="res://sprites/enemy sprites/golem/golemattack1.png" id="2_bko2c"]
+[ext_resource type="PackedScene" uid="uid://13p7pdfisxqd" path="res://scenes/hitbox.tscn" id="3_1vwlf"]
+[ext_resource type="Texture2D" uid="uid://bnm5k123u3wdk" path="res://sprites/enemy sprites/golem/golemattack2.png" id="3_u0guc"]
+[ext_resource type="Texture2D" uid="uid://bavoptbtr7y1l" path="res://sprites/enemy sprites/golem/golemattack3.png" id="4_fxrhl"]
+[ext_resource type="Texture2D" uid="uid://baxgm1tboaf7j" path="res://sprites/enemy sprites/golem/golemchase1.png" id="5_kmjjh"]
+[ext_resource type="Texture2D" uid="uid://bje7ini26p6pr" path="res://sprites/enemy sprites/golem/golem.png" id="5_rk64f"]
+[ext_resource type="Texture2D" uid="uid://dvgbyjqubopd0" path="res://sprites/enemy sprites/golem/golemchase2.png" id="6_lfkcr"]
+[ext_resource type="Texture2D" uid="uid://dv3wdfafip12p" path="res://sprites/enemy sprites/golem/golemchase3.png" id="7_vl4ji"]
+[ext_resource type="Texture2D" uid="uid://bsxnvdthxhfi7" path="res://sprites/enemy sprites/golem/golemchase4.png" id="8_hayyu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mexwp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bko2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u0guc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fxrhl")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kmjjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lfkcr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vl4ji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hayyu")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rk64f")
+}],
+"loop": true,
+"name": &"standby",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iqyo5"]
+radius = 178.003
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_osiki"]
+radius = 42.0476
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvli6"]
+size = Vector2(52, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b511t"]
+size = Vector2(52, 63)
+
+[sub_resource type="Animation" id="Animation_bko2c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_w3tsi"]
+resource_name = "attack"
+length = 1.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.77),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"damage"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.75, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_wpr87"]
+resource_name = "chasing"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"chase"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.833333, 1.26667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_u0guc"]
+resource_name = "standby"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"standby"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_22jjw"]
+_data = {
+&"RESET": SubResource("Animation_bko2c"),
+&"attack": SubResource("Animation_w3tsi"),
+&"chasing": SubResource("Animation_wpr87"),
+&"standby": SubResource("Animation_u0guc")
+}
+
+[node name="golem" type="CharacterBody2D" groups=["damagable"]]
+collision_layer = 4
+script = ExtResource("1_x1okc")
+max_health = 250
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mexwp")
+animation = &"attack"
+frame = 1
+
+[node name="ColorRect" type="ColorRect" parent="AnimatedSprite2D"]
+visible = false
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 21.0
+color = Color(1, 1, 1, 0.588235)
+
+[node name="hittimer" type="Timer" parent="AnimatedSprite2D/ColorRect"]
+wait_time = 0.2
+one_shot = true
+
+[node name="detection" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection"]
+shape = SubResource("CircleShape2D_iqyo5")
+
+[node name="AttackArea" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(-32, 12)
+shape = SubResource("CircleShape2D_osiki")
+
+[node name="hitboxx" type="CollisionShape2D" parent="."]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_gvli6")
+
+[node name="hitbox" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("3_1vwlf")]
+parent = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_b511t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_22jjw")
+}
+
+[node name="attack cooldown" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="timeout" from="AnimatedSprite2D/ColorRect/hittimer" to="." method="_on_hittimer_timeout"]
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="detection" to="." method="_on_detection_body_exited"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="attack cooldown" to="." method="_on_attack_cooldown_timeout"]

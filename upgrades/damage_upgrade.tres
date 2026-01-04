@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=3 format=3 uid="uid://bgnjmj8mdqtdw"]
+
+[ext_resource type="Script" uid="uid://db8ah2gioitvg" path="res://scripts/upgrades/upgrades.gd" id="1_hbqko"]
+[ext_resource type="Texture2D" uid="uid://danaclx0hnarf" path="res://sprites/upgrade sprites/Damage_boost.png" id="1_p2rgo"]
+
+[resource]
+script = ExtResource("1_hbqko")
+name = "Damage Boost"
+description = "Increases Attack Damage"
+icon = ExtResource("1_p2rgo")
+rarity = "Uncommon"
+apply_upgrade = Callable()

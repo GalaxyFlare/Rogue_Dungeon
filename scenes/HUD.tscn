@@ -1,0 +1,112 @@
+[gd_scene load_steps=12 format=3 uid="uid://cws4ojkqftnpq"]
+
+[ext_resource type="Script" uid="uid://c3aw20a5toq8j" path="res://scripts/hud.gd" id="1_7hsmw"]
+[ext_resource type="Texture2D" uid="uid://do3rp7yfnqebw" path="res://sprites/Healthbarempty.png" id="1_makbs"]
+[ext_resource type="Texture2D" uid="uid://c7tjihm7go8ft" path="res://sprites/Healthbar_without_border.png" id="2_fylyq"]
+[ext_resource type="Texture2D" uid="uid://bla03c7liy1sg" path="res://sprites/menu/Pause_button.png" id="2_nysna"]
+[ext_resource type="Script" uid="uid://bi8ndktaldk5q" path="res://scripts/joystick.gd" id="3_nysna"]
+[ext_resource type="Texture2D" uid="uid://otxjc2j0dyu0" path="res://sprites/joystickbasee.png" id="4_k4w17"]
+[ext_resource type="Texture2D" uid="uid://djbatr2eb8oo6" path="res://sprites/joystickknobe.png" id="5_twldb"]
+[ext_resource type="Texture2D" uid="uid://c0v3gnelsh5ns" path="res://sprites/attackbutton.png" id="6_8cuoo"]
+[ext_resource type="Script" uid="uid://bgma1tjjtk11j" path="res://scripts/attackbutton.gd" id="7_cf6ij"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8cuoo"]
+texture = ExtResource("2_nysna")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f6qnu"]
+texture = ExtResource("2_nysna")
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_7hsmw")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="pausebutton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -63.0
+offset_bottom = 63.0
+grow_horizontal = 0
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8cuoo")
+theme_override_styles/normal = SubResource("StyleBoxTexture_f6qnu")
+action_mode = 0
+icon_alignment = 1
+
+[node name="Joystick" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -168.0
+offset_right = 190.0
+offset_bottom = -128.0
+grow_vertical = 0
+script = ExtResource("3_nysna")
+
+[node name="base" type="TextureRect" parent="Control/Joystick"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.0
+offset_top = -107.0
+offset_right = 107.0
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_k4w17")
+expand_mode = 1
+
+[node name="knob" type="TextureRect" parent="Control/Joystick"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_twldb")
+expand_mode = 1
+
+[node name="attackbutton" type="TextureButton" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 893.0
+offset_top = -255.0
+offset_right = 1107.0
+offset_bottom = -41.0
+grow_vertical = 0
+texture_normal = ExtResource("6_8cuoo")
+texture_pressed = ExtResource("6_8cuoo")
+stretch_mode = 0
+script = ExtResource("7_cf6ij")
+
+[node name="Healthbar" type="TextureProgressBar" parent="."]
+offset_left = 10.0
+offset_right = 266.0
+offset_bottom = 64.0
+nine_patch_stretch = true
+texture_over = ExtResource("1_makbs")
+texture_progress = ExtResource("2_fylyq")
+
+[connection signal="pressed" from="Control/pausebutton" to="." method="_on_pausebutton_pressed"]
+[connection signal="button_down" from="Control/attackbutton" to="Control/attackbutton" method="_on_button_down"]
+[connection signal="button_up" from="Control/attackbutton" to="Control/attackbutton" method="_on_button_up"]

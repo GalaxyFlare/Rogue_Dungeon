@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=3 format=3 uid="uid://b8uwu1f66j28"]
+
+[ext_resource type="Script" uid="uid://db8ah2gioitvg" path="res://scripts/upgrades/upgrades.gd" id="1_djom4"]
+[ext_resource type="Texture2D" uid="uid://cqtmn7e4m6s3t" path="res://sprites/upgrade sprites/Speed_Boost.png" id="1_regmq"]
+
+[resource]
+script = ExtResource("1_djom4")
+name = "Speed Increase"
+description = "Increases Movement Speed"
+icon = ExtResource("1_regmq")
+rarity = "Common"
+apply_upgrade = Callable()
+metadata/_custom_type_script = "uid://db8ah2gioitvg"

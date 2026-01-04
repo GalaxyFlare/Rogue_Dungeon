@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://bsk6ketxl1sh"]
+
+[ext_resource type="Script" uid="uid://qn8pltc64e1k" path="res://scripts/enem/swordenem.gd" id="1_48mpu"]
+[ext_resource type="Texture2D" uid="uid://d1mcghnr3iv4h" path="res://sprites/enemy.png" id="2_gx7cd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6m35q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gx7cd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_526uo"]
+size = Vector2(13, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2e06d"]
+radius = 115.017
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j6k3w"]
+radius = 21.0
+
+[node name="swordenem" type="CharacterBody2D" groups=["damagable"]]
+script = ExtResource("1_48mpu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6m35q")
+
+[node name="hitbox" type="Area2D" parent="."]
+
+[node name="damagablehitbox" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_526uo")
+
+[node name="detection" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection"]
+shape = SubResource("CircleShape2D_2e06d")
+
+[node name="attackradius" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attackradius"]
+shape = SubResource("CircleShape2D_j6k3w")
+
+[node name="attackcooldown" type="Timer" parent="."]
+
+[connection signal="area_entered" from="detection" to="." method="_on_detection_area_entered"]
+[connection signal="area_exited" from="detection" to="." method="_on_detection_area_exited"]
+[connection signal="area_entered" from="attackradius" to="." method="_on_attackradius_area_entered"]
+[connection signal="area_exited" from="attackradius" to="." method="_on_attackradius_area_exited"]

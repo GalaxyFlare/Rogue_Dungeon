@@ -1,0 +1,78 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1752456185
+icon.svg::CompressedTexture2D::7977956599538862173::1741143278::1741551057::1::::<><>::
+::res://scenes/::1752429941
+boss1.tscn::PackedScene::6415615876027363680::1752429940::0::1::::<><>::uid://13p7pdfisxqd::::res://scenes/hitbox.tscn
+effect_manager.tscn::PackedScene::1380229722959452834::1751566155::0::1::::<><>::res://scripts/effects/effect_manager.gd
+game.tscn::PackedScene::5260300503573307422::1752429940::0::1::::<><>::uid://dtbm0rpyi0vv4::::res://scenes/player.tscn<>res://scripts/game.gd<>uid://b6jx1kj3e7tbb::::res://sprites/test tiles - Copy.png<>res://scripts/tile_map.gd<>uid://cws4ojkqftnpq::::res://scenes/HUD.tscn<>uid://c3tja8yycuafa::::res://scenes/lootbox.tscn<>uid://c2c2fkun5itrm::::res://scenes/Wraith.tscn<>uid://bsk6ketxl1sh::::res://scenes/swordenem.tscn<>uid://c6uokk1ecwhs5::::res://scenes/defg/magicsman.tscn<>uid://y2igt8k7siia::::res://scenes/golem.tscn<>uid://cgu3w8024uy0x::::res://scenes/defg/wolf.tscn
+golem.tscn::PackedScene::1740767946797984704::1752429940::0::1::::<><>::res://scripts/enem/golem.gd<>uid://c8uuixjuskbtb::::res://sprites/lightexplode.png<>uid://13p7pdfisxqd::::res://scenes/hitbox.tscn
+health.tscn::PackedScene::4631127668906628380::1750966440::0::1::::<><>::res://scripts/health.gd
+hitbox.tscn::PackedScene::1883681204722237167::1750966440::0::1::::<><>::res://scripts/hitbox.gd
+HUD.tscn::PackedScene::6355941009793492778::1752429940::0::1::::<><>::uid://do3rp7yfnqebw::::res://sprites/Healthbarempty.png<>uid://c7tjihm7go8ft::::res://sprites/Healthbar_without_border.png
+lootbox.tscn::PackedScene::6777900390952912618::1752429940::0::1::::<><>::res://scripts/lootbox.gd<>uid://xega0g2fcbn0::::res://sprites/silverchest.png<>uid://bfuhutgor46xu::::res://scenes/pickups/upgrade_pickup.tscn<>uid://13p7pdfisxqd::::res://scenes/hitbox.tscn
+player.tscn::PackedScene::8495688623887965379::1752429940::0::1::::<><>::res://scripts/player.gd<>uid://bn6tn4u22qemj::::res://sprites/player.png<>uid://b68l84ql3awxw::::res://scenes/health.tscn<>uid://twuggiy41bs1::::res://scenes/effect_manager.tscn
+swordenem.tscn::PackedScene::108010705057015675::1750960780::0::1::::<><>::res://scripts/enem/swordenem.gd<>uid://d1mcghnr3iv4h::::res://sprites/enemy.png
+swordenemy.tscn::PackedScene::2486621549503195767::1751566155::0::1::::<><>::uid://d1mcghnr3iv4h::::res://sprites/enemy.png<>res://scripts/enem/swordenemy.gd<>uid://13p7pdfisxqd::::res://scenes/hitbox.tscn
+upgrades.tscn::PackedScene::5190246443278386104::1750960780::0::1::::<><>::res://scripts/upgrades/upgrades.gd
+Wraith.tscn::PackedScene::6673717745656092378::1752429941::0::1::::<><>::res://scripts/enem/wraith.gd<>uid://me50rada7s06::::res://sprites/wraith.png<>uid://13p7pdfisxqd::::res://scenes/hitbox.tscn
+::res://scenes/defg/::1752429941
+magicsman.tscn::PackedScene::6990851536667885038::1752429941::0::1::::<><>::res://scripts/enem/magicsman.gd<>uid://13p7pdfisxqd::::res://scenes/hitbox.tscn
+wolf.tscn::PackedScene::5237003120715950681::1752429941::0::1::::<><>::res://scripts/enem/wolf.gd<>uid://13p7pdfisxqd::::res://scenes/hitbox.tscn<>uid://coxidvbx0jvbb::::res://sprites/enemy sprites/wolf1.png<>uid://efdysdwdnh50::::res://sprites/enemy sprites/wolf2.png
+::res://scenes/pickups/::1752282997
+upgrade_pickup.tscn::PackedScene::2779114199664390998::1752282997::0::1::::<><>::res://scripts/upgrades/upgrade_pickup.gd
+::res://scenes/projectiles/::1751683407
+ice_spike.tscn::PackedScene::5692971630264609087::1751683407::0::1::::<><>::res://scripts/projectiles/ice_spike_projectile.gd<>uid://d2e8xx3sxjals::::res://sprites/projectile sprites/ice_spike.png
+::res://scripts/::1752448701
+attack.gd::GDScript::-1::1751826222::0::1::::Attackclass<>RefCounted<>::
+game.gd::GDScript::-1::1750716123::0::1::::<>Node2D<>::
+health.gd::GDScript::-1::1750967921::0::1::::<>Node2D<>::
+hitbox.gd::GDScript::-1::1751052646::0::1::::<>Area2D<>::
+items.gd::GDScript::-1::1746326935::0::1::::Item<>Node2D<>::
+lootbox.gd::GDScript::-1::1751736491::0::1::::<>Node2D<>::
+player.gd::GDScript::-1::1752448701::0::1::::<>CharacterBody2D<>::
+tile_map.gd::GDScript::-1::1747281623::0::1::::<>TileMap<>::
+::res://scripts/effects/::1751832765
+effects.gd::GDScript::-1::1751832722::0::1::::Effect<>Resource<>::
+effect_manager.gd::GDScript::-1::1751832765::0::1::::<>Node2D<>::
+::res://scripts/enem/::1752429807
+golem.gd::GDScript::-1::1752262011::0::1::::<>CharacterBody2D<>::
+magicsman.gd::GDScript::-1::1752284106::0::1::::<>CharacterBody2D<>::
+swordenem.gd::GDScript::-1::1750729605::0::1::::<>CharacterBody2D<>::
+swordenemy.gd::GDScript::-1::1750975083::0::1::::<>Node2D<>::
+wolf.gd::GDScript::-1::1752127534::0::1::::<>CharacterBody2D<>::
+wraith.gd::GDScript::-1::1752429807::0::1::::<>CharacterBody2D<>::
+::res://scripts/projectiles/::1751831317
+ice_spike_projectile.gd::GDScript::-1::1751831317::0::1::::<>Area2D<>::
+::res://scripts/upgrades/::1752304900
+upgrades.gd::GDScript::-1::1751213767::0::1::::Upgrade<>Resource<>::
+upgrade_library.gd::GDScript::-1::1752280274::0::1::::<>Node<>::
+upgrade_loader.gd::GDScript::-1::1752304900::0::1::::<>Node<>::
+upgrade_manager.gd::GDScript::-1::1750705390::0::1::::<>Node2D<>::
+upgrade_pickup.gd::GDScript::-1::1752282971::0::1::::<>Area2D<>::
+::res://sprites/::1752260900
+enemy.png::CompressedTexture2D::9009077056021892501::1740535344::1741996913::1::::<><>::
+Healthbar.png::CompressedTexture2D::7916529840875643329::1744499856::1744499859::1::::<><>::
+Healthbarempty.png::CompressedTexture2D::8200769132978727224::1746994209::1746994211::1::::<><>::
+Healthbar_without_border.png::CompressedTexture2D::7058668668080155665::1752260897::1752260900::1::::<><>::
+lightexplode.png::CompressedTexture2D::7131590611602485179::1750124132::1750124235::1::::<><>::
+player.png::CompressedTexture2D::3364049754883415489::1741224412::1741551057::1::::<><>::
+pulsecannon.png::CompressedTexture2D::8585739825224422932::1744501550::1744501845::1::::<><>::
+silverchest.png::CompressedTexture2D::1622966540233681175::1746905332::1746916569::1::::<><>::
+silverchestopen.png::CompressedTexture2D::2335664628199354575::1750126004::1750126165::1::::<><>::
+test tiles - Copy.png::CompressedTexture2D::4582297698149357039::1738104013::1741551057::1::::<><>::
+wraith.png::CompressedTexture2D::852390682337782169::1747786199::1747786204::1::::<><>::
+::res://sprites/enemy sprites/::1752447670
+wolf1.png::CompressedTexture2D::5803458065599835375::1751821771::1751823141::1::::<><>::
+wolf2.png::CompressedTexture2D::291303224413269577::1751821771::1751823141::1::::<><>::
+wolf.png::CompressedTexture2D::5143266880937494600::1752445697::1752447670::1::::<><>::
+::res://sprites/projectile sprites/::1751562089
+ice_spike.png::CompressedTexture2D::9064664326484027008::1751561585::1751562089::1::::<><>::
+water_projectile.png::CompressedTexture2D::951598958505195608::1751560396::1751562089::1::::<><>::
+::res://sprites/upgrade sprites/::1752281267
+cooldown_reduc.png::CompressedTexture2D::778896361273454257::1752281263::1752281267::1::::<><>::
+Damage_boost.png::CompressedTexture2D::7186103147902994687::1750705840::1750705849::1::::<><>::
+Health_Boost.png::CompressedTexture2D::4645061078833527934::1750468302::1750468328::1::::<><>::
+::res://upgrades/::1752282950
+Cooldown_reduc_attack.tres::Resource/Upgrade::8994256829021954805::1752282950::0::1::::<><>::res://scripts/upgrades/upgrades.gd<>uid://ldkkrrvkb13j::::res://sprites/upgrade sprites/cooldown_reduc.png
+damage_upgrade.tres::Resource/Upgrade::2834959063024411448::1752281303::0::1::::<><>::res://scripts/upgrades/upgrades.gd<>uid://danaclx0hnarf::::res://sprites/upgrade sprites/Damage_boost.png
+health_upgrade.tres::Resource/Upgrade::2594148770291281968::1750706038::0::1::::<><>::uid://b7gdqh1pgivi1::::res://sprites/upgrade sprites/Health_Boost.png<>res://scripts/upgrades/upgrades.gd

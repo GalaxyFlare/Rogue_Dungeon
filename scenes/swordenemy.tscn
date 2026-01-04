@@ -1,0 +1,96 @@
+[gd_scene load_steps=8 format=3 uid="uid://bbosj8oppwxxn"]
+
+[ext_resource type="Texture2D" uid="uid://d1mcghnr3iv4h" path="res://sprites/enemy.png" id="1_55sy8"]
+[ext_resource type="Script" uid="uid://bt3fj63ileufh" path="res://scripts/enem/swordenemy.gd" id="1_okef1"]
+[ext_resource type="PackedScene" uid="uid://13p7pdfisxqd" path="res://scenes/hitbox.tscn" id="4_74xh1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lq2u4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_55sy8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gv14i"]
+radius = 87.0057
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ythi"]
+radius = 41.0488
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sixuo"]
+size = Vector2(22, 29)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_okef1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2.1875, 2.1875)
+sprite_frames = SubResource("SpriteFrames_lq2u4")
+
+[node name="RayCastR" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(100, 0)
+
+[node name="RayCastD" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(0, 100)
+
+[node name="RayCastL" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(-100, 0)
+
+[node name="RayCastU" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(0, -100)
+
+[node name="RayCast2D" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(85, 85)
+
+[node name="RayCast2D2" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(85, -85)
+
+[node name="RayCast2D3" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(-85, -85)
+
+[node name="RayCast2D4" type="RayCast2D" parent="AnimatedSprite2D"]
+visible = false
+scale = Vector2(0.457143, 0.457143)
+target_position = Vector2(-85, 85)
+
+[node name="detection" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection"]
+shape = SubResource("CircleShape2D_gv14i")
+
+[node name="attackradius" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attackradius"]
+shape = SubResource("CircleShape2D_2ythi")
+
+[node name="attackcooldown" type="Timer" parent="."]
+
+[node name="hitbox" parent="." instance=ExtResource("4_74xh1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_sixuo")
+
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="detection" to="." method="_on_detection_body_exited"]
+[connection signal="body_entered" from="attackradius" to="." method="_on_attackradius_body_entered"]
+[connection signal="body_exited" from="attackradius" to="." method="_on_attackradius_body_exited"]
+[connection signal="timeout" from="attackcooldown" to="." method="_on_attackcooldown_timeout"]

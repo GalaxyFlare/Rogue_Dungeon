@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cf7guokvgh0me"]
+
+[ext_resource type="Script" uid="uid://db8ah2gioitvg" path="res://scripts/upgrades/upgrades.gd" id="1_mtlj1"]
+
+[node name="Upgrades" type="Node2D"]
+script = ExtResource("1_mtlj1")

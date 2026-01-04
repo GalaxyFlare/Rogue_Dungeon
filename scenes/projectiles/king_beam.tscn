@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://dec67na6ydhsa"]
+
+[ext_resource type="Script" uid="uid://24i38ordn76w" path="res://scripts/projectiles/king_beam.gd" id="1_1y8md"]
+[ext_resource type="Texture2D" uid="uid://bhdt02gs8cskn" path="res://sprites/projectile sprites/king_beam.png" id="2_s42wm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrw4k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s42wm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xgww"]
+size = Vector2(112, 14)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_1y8md")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(56, 0)
+sprite_frames = SubResource("SpriteFrames_xrw4k")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(56, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_4xgww")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

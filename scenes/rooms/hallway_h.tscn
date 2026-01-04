@@ -1,0 +1,273 @@
+[gd_scene load_steps=8 format=4 uid="uid://1bu25saklapp"]
+
+[ext_resource type="Texture2D" uid="uid://b38oinlx2dypy" path="res://sprites/tilesmorspace.png" id="1_7ick1"]
+[ext_resource type="Script" uid="uid://d4go16edbcxg5" path="res://scripts/rooms/hallway_h.gd" id="1_eplcw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eplcw"]
+texture = ExtResource("1_7ick1")
+0:0/0 = 0
+2:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:0/0 = 0
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+0:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:1/0 = 0
+12:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:1/0 = 0
+13:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:2/0 = 0
+12:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+15:2/0 = 0
+16:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+11:3/0 = 0
+11:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:3/0 = 0
+12:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+15:3/0 = 0
+16:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+0:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+5:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tulub"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_eplcw")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4amf7"]
+texture = ExtResource("1_7ick1")
+0:0/0 = 0
+2:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+0:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+0:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+5:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_r2q05"]
+sources/0 = SubResource("TileSetAtlasSource_4amf7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eplcw"]
+size = Vector2(224, 8.5)
+
+[node name="HallwayH" type="Node2D"]
+script = ExtResource("1_eplcw")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAD///3/AAAKAAEAAAAAAP3/AAAKAAEAAAD+//3/AAAKAAEAAAABAP3/AAAMAAEAAAD9//3/AAANAAEAAAACAP3/AAALAAEAAAD8//3/AAAKAAEAAAADAP3/AAALAAEAAAD6//3/AAAKAAEAAAAEAP3/AAALAAEAAAD7//3/AAAKAAEAAAAFAP3/AAAMAAEAAAD6////AAAGAAMAAAD7////AAAGAAQAAAD8////AAAEAAQAAAD9////AAAGAAMAAAD+////AAAGAAMAAAD/////AAAFAAMAAAAAAP//AAAEAAMAAAABAP//AAAEAAMAAAACAP//AAAEAAQAAAADAP//AAAFAAQAAAAEAP//AAAEAAQAAAAFAP//AAAGAAQAAAD6//7/AAAGAAIAAAD7//7/AAAFAAIAAAD8//7/AAAEAAIAAAD9//7/AAAEAAIAAAD+//7/AAAFAAIAAAD///7/AAAFAAIAAAAAAP7/AAAEAAIAAAABAP7/AAAFAAIAAAACAP7/AAAEAAIAAAADAP7/AAAGAAIAAAAEAP7/AAAFAAIAAAAFAP7/AAAEAAIAAAD6/wAAAAAFAAQAAAD7/wAAAAAGAAQAAAD8/wAAAAAGAAQAAAD9/wAAAAAEAAQAAAD+/wAAAAAFAAMAAAD//wAAAAAEAAMAAAAAAAAAAAAFAAMAAAABAAAAAAAGAAMAAAACAAAAAAAGAAMAAAADAAAAAAAFAAQAAAAEAAAAAAAGAAMAAAAFAAAAAAAFAAMAAAD6/wIAAAAKAAEAAAD7/wIAAAAKAAEAAAD8/wIAAAAMAAEAAAD9/wIAAAAMAAEAAAD+/wIAAAAKAAEAAAD//wIAAAAKAAEAAAAAAAIAAAALAAEAAAABAAIAAAALAAEAAAACAAIAAAAMAAEAAAADAAIAAAALAAEAAAAEAAIAAAAMAAEAAAAFAAIAAAALAAEAAAD6//z/AAAMAAMAAAD7//z/AAALAAAAAAD8//z/AAAMAAIAAAD9//z/AAAMAAIAAAD+//z/AAALAAIAAAD///z/AAALAAIAAAAAAPz/AAALAAMAAAABAPz/AAAMAAIAAAACAPz/AAAMAAMAAAADAPz/AAALAAAAAAAEAPz/AAAMAAIAAAAFAPz/AAAMAAMAAAAGAAIAAAALAAEAAAAGAAAAAAAGAAQAAAAGAP//AAAEAAQAAAAGAP7/AAAGAAIAAAAGAP3/AAALAAEAAAAGAPz/AAALAAIAAAD5/wIAAAAKAAEAAAD5/wAAAAAEAAMAAAD5////AAAEAAQAAAD5//7/AAAFAAIAAAD5//3/AAAMAAEAAAD5//z/AAAMAAIAAAA=")
+tile_set = SubResource("TileSet_tulub")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+z_index = 1
+tile_map_data = PackedByteArray("AAD5/wEAAAAPAAMAAAD6/wEAAAAPAAIAAAD7/wEAAAAPAAMAAAD8/wEAAAAQAAMAAAD9/wEAAAAQAAIAAAD+/wEAAAAPAAMAAAD//wEAAAAOAAAAAAAAAAEAAAAPAAIAAAABAAEAAAAPAAIAAAACAAEAAAAOAAAAAAADAAEAAAAQAAIAAAAEAAEAAAAQAAIAAAAFAAEAAAAPAAIAAAAGAAEAAAAQAAMAAAA=")
+tile_set = SubResource("TileSet_r2q05")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 27.25)
+shape = SubResource("RectangleShape2D_eplcw")

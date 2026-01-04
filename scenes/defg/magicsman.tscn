@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://c6uokk1ecwhs5"]
+
+[ext_resource type="Script" uid="uid://bncuv28s5cpc" path="res://scripts/enem/magicsman.gd" id="1_yvywu"]
+[ext_resource type="PackedScene" uid="uid://13p7pdfisxqd" path="res://scenes/hitbox.tscn" id="2_jdfuf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uc2ix"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y04jf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uj24p"]
+radius = 251.056
+
+[node name="maagicsman" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_yvywu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_uc2ix")
+
+[node name="hitbox" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("2_jdfuf")]
+parent = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+shape = SubResource("RectangleShape2D_y04jf")
+
+[node name="detection" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection"]
+shape = SubResource("CircleShape2D_uj24p")
+
+[node name="Attacktimer1" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Attacktimer2" type="Timer" parent="."]
+one_shot = true
+
+[node name="hittimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="detection" to="." method="_on_detection_body_exited"]
+[connection signal="timeout" from="Attacktimer1" to="." method="_on_attacktimer_1_timeout"]

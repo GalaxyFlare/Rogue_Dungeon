@@ -1,0 +1,102 @@
+[gd_scene load_steps=9 format=3 uid="uid://bhb1hddi6xe1k"]
+
+[ext_resource type="Texture2D" uid="uid://cug2xbve71xhs" path="res://sprites/menu/button.png" id="1_ujlt3"]
+[ext_resource type="Script" uid="uid://bxpof2cv7411y" path="res://scripts/victory_screen.gd" id="1_wdgif"]
+
+[sub_resource type="Gradient" id="Gradient_wdgif"]
+colors = PackedColorArray(0.425417, 0.6313, 0.901793, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pfcnd"]
+gradient = SubResource("Gradient_wdgif")
+fill_from = Vector2(0.525862, 0)
+fill_to = Vector2(0.564655, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rixwf"]
+texture = ExtResource("1_ujlt3")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ll51u"]
+texture = ExtResource("1_ujlt3")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1juoc"]
+texture = ExtResource("1_ujlt3")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wbi6c"]
+texture = ExtResource("1_ujlt3")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[node name="VictoryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wdgif")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_pfcnd")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -202.0
+offset_top = 78.0
+offset_right = 202.0
+offset_bottom = 183.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 75
+text = "YOU WON!"
+
+[node name="elaped" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 84.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 430
+theme_override_constants/margin_right = 430
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Replay" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rixwf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ll51u")
+text = "Play Again"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1juoc")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wbi6c")
+text = "Quit"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

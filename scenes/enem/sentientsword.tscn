@@ -1,0 +1,410 @@
+[gd_scene load_steps=27 format=3 uid="uid://btn24gchodaph"]
+
+[ext_resource type="Script" uid="uid://dngkewt8kx7as" path="res://scripts/enem/sentientsword.gd" id="1_d0koh"]
+[ext_resource type="Texture2D" uid="uid://csevsvl1x0ml" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordattackupdate1.png" id="2_kffbx"]
+[ext_resource type="Texture2D" uid="uid://c4cr3in4xdsrh" path="res://sprites/enemy sprites/instantiations/instrantiantion1dark1.png" id="2_qda5e"]
+[ext_resource type="PackedScene" uid="uid://13p7pdfisxqd" path="res://scenes/hitbox.tscn" id="3_63phu"]
+[ext_resource type="Texture2D" uid="uid://dnca51d2si14k" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordattackupdate2.png" id="3_loo58"]
+[ext_resource type="Texture2D" uid="uid://co2khn2kfha8r" path="res://sprites/enemy sprites/instantiations/instrantiantion1dark2.png" id="3_wel7o"]
+[ext_resource type="Texture2D" uid="uid://cgnhb4hun48y0" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordattackupdate3.png" id="4_iehkp"]
+[ext_resource type="Texture2D" uid="uid://4gx2kk8aw8cw" path="res://sprites/enemy sprites/instantiations/instrantiantion1dark3.png" id="4_urgal"]
+[ext_resource type="Texture2D" uid="uid://dvax5q523usk" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordmoveupdate1.png" id="5_kes88"]
+[ext_resource type="Texture2D" uid="uid://c73efu2ciut66" path="res://sprites/enemy sprites/instantiations/instrantiantion1dark4.png" id="5_nh75d"]
+[ext_resource type="Texture2D" uid="uid://drnkx4p46p1ts" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordmoveupdate2.png" id="6_qda5e"]
+[ext_resource type="Texture2D" uid="uid://cwc8rngba48xy" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordmoveupdate3.png" id="7_wel7o"]
+[ext_resource type="Texture2D" uid="uid://g628cn3brv4v" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordmoveupdate4.png" id="8_urgal"]
+[ext_resource type="Texture2D" uid="uid://brn4yw8ydd8h1" path="res://sprites/enemy sprites/sent/sentientswordarmor/sentswordupdate.png" id="9_nh75d"]
+[ext_resource type="AudioStream" uid="uid://bmpyt6nvpns7q" path="res://sounds/enem/swordslash.mp3" id="15_wel7o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_63phu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qda5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wel7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_urgal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nh75d")
+}],
+"loop": true,
+"name": &"appearance",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kffbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_loo58")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_iehkp")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kes88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qda5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wel7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_urgal")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_nh75d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f18vi"]
+size = Vector2(20.5, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgcf4"]
+size = Vector2(20.5, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stwnf"]
+size = Vector2(35, 37)
+
+[sub_resource type="Animation" id="Animation_loo58"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_qda5e"]
+resource_name = "appearacne"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"appearance"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.7, 0.7)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6, 13)]
+}
+
+[sub_resource type="Animation" id="Animation_63phu"]
+resource_name = "attack"
+length = 1.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"damage"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.766667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "audio"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer2D")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("15_wel7o")
+}],
+"times": PackedFloat32Array(0.6)
+}
+tracks/5/use_blend = true
+
+[sub_resource type="Animation" id="Animation_rgcf4"]
+resource_name = "chase"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"chase"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qjq5a"]
+resource_name = "standby"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:sprite_frames")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("SpriteFrames_63phu")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7wnvs"]
+_data = {
+&"RESET": SubResource("Animation_loo58"),
+&"appearacne": SubResource("Animation_qda5e"),
+&"attack": SubResource("Animation_63phu"),
+&"chase": SubResource("Animation_rgcf4"),
+&"standby": SubResource("Animation_qjq5a")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgcf4"]
+radius = 189.042
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_d0koh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_63phu")
+animation = &"attack"
+frame = 1
+
+[node name="hitbox" parent="." node_paths=PackedStringArray("parent") instance=ExtResource("3_63phu")]
+parent = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(6.25, 22)
+shape = SubResource("RectangleShape2D_f18vi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6.25, 22)
+shape = SubResource("RectangleShape2D_rgcf4")
+
+[node name="attackarea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attackarea"]
+position = Vector2(18, 21.5)
+shape = SubResource("RectangleShape2D_stwnf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7wnvs")
+}
+
+[node name="detection" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection"]
+shape = SubResource("CircleShape2D_rgcf4")
+
+[node name="attacktimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="detection" to="." method="_on_detection_body_exited"]
+[connection signal="timeout" from="attacktimer" to="." method="_on_attacktimer_timeout"]

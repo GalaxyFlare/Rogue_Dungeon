@@ -1,0 +1,14 @@
+TextureRect
+VBoxContainer
+MarginContainer
+Button
+AudioStreamPlayer2D
+RichTextLabel
+Label
+WorldEnvironment
+TextureButton
+Control
+CanvasLayer
+Marker2D
+Camera2D
+TileMapLayer

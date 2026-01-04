@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=3 format=3 uid="uid://bc7visou2ndam"]
+
+[ext_resource type="Texture2D" uid="uid://b7gdqh1pgivi1" path="res://sprites/upgrade sprites/Health_Boost.png" id="1_7wrtw"]
+[ext_resource type="Script" uid="uid://db8ah2gioitvg" path="res://scripts/upgrades/upgrades.gd" id="2_f2e5p"]
+
+[resource]
+script = ExtResource("2_f2e5p")
+name = "Heath Boost"
+description = "Increases Max Health by 50"
+icon = ExtResource("1_7wrtw")
+rarity = "Common"
+apply_upgrade = Callable()

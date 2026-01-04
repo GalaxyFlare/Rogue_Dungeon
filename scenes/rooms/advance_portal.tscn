@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1h6qfyya2kpb"]
+
+[ext_resource type="Script" uid="uid://fdmdgkelth50" path="res://scripts/rooms/advance_portal.gd" id="1_6wb2t"]
+[ext_resource type="Texture2D" uid="uid://kxvherfbcru7" path="res://sprites/portal.png" id="2_78v4m"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lq60s"]
+radius = 16.0
+height = 50.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0m568"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_78v4m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_6wb2t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_lq60s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0m568")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

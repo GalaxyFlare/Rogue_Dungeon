@@ -1,0 +1,103 @@
+[gd_scene load_steps=9 format=3 uid="uid://cv0b04hkj5y8t"]
+
+[ext_resource type="Script" uid="uid://vbxbtabvce2g" path="res://scripts/death_screen.gd" id="1_uyutr"]
+[ext_resource type="Texture2D" uid="uid://cug2xbve71xhs" path="res://sprites/menu/button.png" id="2_dwo6e"]
+
+[sub_resource type="Gradient" id="Gradient_dwo6e"]
+offsets = PackedFloat32Array(0, 0.696429)
+colors = PackedColorArray(1, 0.215204, 0.27282, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mqh5l"]
+gradient = SubResource("Gradient_dwo6e")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dwo6e"]
+texture = ExtResource("2_dwo6e")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mqh5l"]
+texture = ExtResource("2_dwo6e")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwety"]
+texture = ExtResource("2_dwo6e")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ns25"]
+texture = ExtResource("2_dwo6e")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+
+[node name="death_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uyutr")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_mqh5l")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 86.0
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 420
+theme_override_constants/margin_right = 420
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Retry" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dwo6e")
+theme_override_styles/normal = SubResource("StyleBoxTexture_mqh5l")
+action_mode = 0
+button_mask = 7
+text = "Retry"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gwety")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7ns25")
+action_mode = 0
+button_mask = 7
+text = "Quit"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.5
+offset_top = 71.0
+offset_right = 110.5
+offset_bottom = 143.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 45
+text = "YOU DIED"
+tab_size = 10
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

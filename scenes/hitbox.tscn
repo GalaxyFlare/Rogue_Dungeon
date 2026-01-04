@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://13p7pdfisxqd"]
+
+[ext_resource type="Script" uid="uid://dqqkvirqxnuwh" path="res://scripts/hitbox.gd" id="1_kjk7b"]
+
+[node name="hitbox" type="Area2D"]
+script = ExtResource("1_kjk7b")

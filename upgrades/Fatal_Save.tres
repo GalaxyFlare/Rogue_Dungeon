@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=3 format=3 uid="uid://c8vj3cfshm6h3"]
+
+[ext_resource type="Script" uid="uid://db8ah2gioitvg" path="res://scripts/upgrades/upgrades.gd" id="1_2wssl"]
+[ext_resource type="Texture2D" uid="uid://d1d708iks2q2c" path="res://sprites/upgrade sprites/Fatal_Save.png" id="1_aursr"]
+
+[resource]
+script = ExtResource("1_2wssl")
+name = "Survivor"
+description = "Saves the player from an instance of fatal damage every 30 seconds"
+icon = ExtResource("1_aursr")
+rarity = "Common"
+apply_upgrade = Callable()
+metadata/_custom_type_script = "uid://db8ah2gioitvg"
