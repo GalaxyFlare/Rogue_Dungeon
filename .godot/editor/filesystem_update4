@@ -1,8 +1,7 @@
 res://scenes/game.tscn
-res://scripts/fades.gd
-res://scripts/projectiles/grim_bolt.gd
 res://scenes/HUD.tscn
 res://scenes/player.tscn
 res://scenes/death_screen.tscn
 res://scenes/enem/sentientsword.tscn
 res://scenes/king.tscn
+res://scenes/rooms/shop.tscn
